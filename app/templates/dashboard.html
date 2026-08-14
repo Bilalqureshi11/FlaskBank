@@ -1,0 +1,110 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- Welcome Card -->
+    <div class="card shadow-lg border-0 mb-4">
+        <div class="card-body text-center">
+            <h3 class="mb-2">Welcome, {{ current_user.username }} 👋</h3>
+            <h4 class="text-success fw-bold">Balance: ₹{{ "%.2f"|format(balance) }}</h4>
+        </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row text-center mb-4">
+        <div class="col-md-4 mb-2">
+            <a href="{{ url_for('main.deposit') }}" class="btn btn-success w-100">Deposit Money</a>
+        </div>
+        <div class="col-md-4 mb-2">
+            <a href="{{ url_for('main.withdraw') }}" class="btn btn-warning w-100">Withdraw Money</a>
+        </div>
+        <div class="col-md-4 mb-2">
+            <a href="{{ url_for('main.transfer') }}" class="btn btn-primary w-100">Transfer Money</a>
+        </div>
+    </div>
+
+    <!-- Transaction History -->
+    <div class="card shadow-lg border-0">
+        <div class="card-body">
+
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h5 class="mb-0">Transaction History</h5>
+
+                <!-- Filter Buttons -->
+                <div class="btn-group">
+                    <a href="{{ url_for('main.dashboard') }}"
+                       class="btn btn-sm {{ 'btn-dark' if filter_type == 'all' else 'btn-outline-dark' }}">
+                        All
+                    </a>
+                    <a href="{{ url_for('main.dashboard', type='deposit') }}"
+                       class="btn btn-sm {{ 'btn-success' if filter_type == 'deposit' else 'btn-outline-success' }}">
+                        Deposit
+                    </a>
+                    <a href="{{ url_for('main.dashboard', type='withdraw') }}"
+                       class="btn btn-sm {{ 'btn-warning' if filter_type == 'withdraw' else 'btn-outline-warning' }}">
+                        Withdraw
+                    </a>
+                    <a href="{{ url_for('main.dashboard', type='transfer') }}"
+                       class="btn btn-sm {{ 'btn-primary' if filter_type == 'transfer' else 'btn-outline-primary' }}">
+                        Sent
+                    </a>
+                    <a href="{{ url_for('main.dashboard', type='received') }}"
+                       class="btn btn-sm {{ 'btn-info' if filter_type == 'received' else 'btn-outline-info' }}">
+                        Received
+                    </a>
+                </div>
+            </div>
+
+            <table class="table table-hover">
+                <thead class="table-dark">
+                    <tr>
+                        <th>Type</th>
+                        <th>Details</th>
+                        <th>Amount</th>
+                        <th>Date</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if transactions %}
+                        {% for t in transactions %}
+                        <tr>
+                            <td>
+                                {% if t.type == 'deposit' %}
+                                    <span class="badge bg-success">Deposit</span>
+                                {% elif t.type == 'withdraw' %}
+                                    <span class="badge bg-warning text-dark">Withdraw</span>
+                                {% elif t.type == 'transfer' %}
+                                    <span class="badge bg-primary">Sent</span>
+                                {% elif t.type == 'received' %}
+                                    <span class="badge bg-info text-dark">Received</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if t.type == 'transfer' and t.receiver %}
+                                    Sent to <strong>{{ t.receiver.username }}</strong>
+                                {% elif t.type == 'received' and t.receiver %}
+                                    Received from <strong>{{ t.receiver.username }}</strong>
+                                {% else %}
+                                    —
+                                {% endif %}
+                            </td>
+                            <td>₹{{ "%.2f"|format(t.amount) }}</td>
+                            <td>{{ t.timestamp.strftime('%d %b %Y, %I:%M %p') }}</td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">No transactions yet</td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

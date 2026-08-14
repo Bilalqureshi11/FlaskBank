@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card p-4 shadow-sm col-md-6 mx-auto">
+    <h3>Login</h3>
+    <form method="POST">
+        <input type="email" name="email" class="form-control mb-3" placeholder="Email" required>
+        <input type="password" name="password" class="form-control mb-3" placeholder="Password" required>
+        <button class="btn btn-primary w-100">Login</button>
+    </form>
+    <div class="mt-3">
+        <!-- FIX: url_for mein blueprint prefix add kiya -->
+        Don't have an account? <a href="{{ url_for('main.register') }}">Create Account</a>
+    </div>
+</div>
+
+{% endblock %}

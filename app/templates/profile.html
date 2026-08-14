@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="col-md-6 mx-auto">
+
+    <h4 class="mb-4">My Profile</h4>
+
+    <!-- Current Info Card -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <p class="mb-1"><strong>Username:</strong> {{ current_user.username }}</p>
+            <p class="mb-0"><strong>Email:</strong> {{ current_user.email }}</p>
+        </div>
+    </div>
+
+    <!-- Update Username Form -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h5 class="mb-3">Update Username</h5>
+
+            <form method="POST">
+                <input type="text"
+                       name="username"
+                       class="form-control mb-3"
+                       placeholder="New username"
+                       value="{{ current_user.username }}"
+                       required>
+
+                <!-- hidden input — yeh field form ke saath submit hoti hai -->
+                <!-- lekin user ko nahi dikhti -->
+                <!-- routes.py mein request.form.get('action') isko padhta hai -->
+                <!-- taaki pata chale kaun sa form submit hua -->
+                <input type="hidden" name="action" value="update_username">
+
+                <button class="btn btn-primary w-100">Update Username</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Change Password Form -->
+    <div class="card shadow-sm border-0 mb-4">
+        <div class="card-body">
+            <h5 class="mb-3">Change Password</h5>
+
+            <form method="POST">
+                <!-- Current password verify karna zaroori hai security ke liye -->
+                <input type="password"
+                       name="current_password"
+                       class="form-control mb-3"
+                       placeholder="Current password"
+                       required>
+
+                <input type="password"
+                       name="new_password"
+                       class="form-control mb-3"
+                       placeholder="New password"
+                       required>
+
+                <input type="password"
+                       name="confirm_password"
+                       class="form-control mb-3"
+                       placeholder="Confirm new password"
+                       required>
+
+                <!-- action = 'change_password' — routes.py ko batata hai -->
+                <!-- ki password wala form submit hua hai -->
+                <input type="hidden" name="action" value="change_password">
+
+                <button class="btn btn-warning w-100">Change Password</button>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
